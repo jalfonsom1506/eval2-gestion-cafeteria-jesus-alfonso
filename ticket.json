@@ -1,0 +1,16 @@
+{
+  "cliente" : "Lucía",
+  "camarero" : "Sergio",
+  "productos" : [ {
+    "nombre" : "Bocadillo",
+    "precio" : 3.5,
+    "categoria" : "Comidas",
+    "esCaliente" : true
+  }, {
+    "nombre" : "Zumo",
+    "precio" : 2.2,
+    "categoria" : "Bebidas",
+    "tamanio" : "grande"
+  } ],
+  "total" : 5.7
+}

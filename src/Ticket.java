@@ -1,3 +1,5 @@
+import java.util.ArrayList;
+
 /**
  * Representa una venta de la cafetería.
  *
@@ -11,30 +13,25 @@ public class Ticket {
     private static int siguienteNumero = 1;
 
     private final int numeroTicket;
-    private Cliente cliente;
-    private Camarero camarero;
-    private Producto[] productos;
-    private int contadorProductos;
+    protected Cliente cliente;
+    protected Camarero camarero;
+    /*
+    *Punto 1. Sustitución de Array por ArrayList
+    */
+    private ArrayList<Producto> productos;
 
     /**
      * Crea un ticket con una capacidad máxima de productos.
      *
      * @param cliente cliente asociado al ticket
      * @param camarero camarero que atiende la venta
-     * @param capacidadMaxima tamaño del array de productos
      */
-    public Ticket(Cliente cliente, Camarero camarero, int capacidadMaxima) {
+    public Ticket(Cliente cliente, Camarero camarero) {
         this.numeroTicket = siguienteNumero++;
         this.cliente = cliente;
         this.camarero = camarero;
+        this.productos = new ArrayList<>();
 
-        // Validación mediante condicional: la capacidad mínima será 1.
-        if (capacidadMaxima <= 0) {
-            capacidadMaxima = 1;
-        }
-
-        this.productos = new Producto[capacidadMaxima];
-        this.contadorProductos = 0;
     }
 
     public int getNumeroTicket() {
@@ -57,43 +54,62 @@ public class Ticket {
         this.camarero = camarero;
     }
 
-    public Producto[] getProductos() {
+    public ArrayList<Producto> getProductos() {
         return productos;
     }
 
     public int getContadorProductos() {
-        return contadorProductos;
+        return productos.size();
     }
 
     /**
-     * Añade un producto al array si hay espacio disponible.
+     * Añade un producto al ArrayList.
      *
      * @return true si se añade correctamente; false en caso contrario
      */
-    public boolean agregarProducto(Producto producto) {
-        if (producto == null) {
+    public boolean agregarProducto(Producto p) {
+
+        if (p == null) {
             return false;
         }
-
-        if (contadorProductos >= productos.length) {
-            System.out.println("No se pueden añadir más productos al ticket.");
-            return false;
-        }
-
-        productos[contadorProductos] = producto;
-        contadorProductos++;
+        /*
+        * Punto 1. Adaptación por sustitución de Array por ArrayList<Producto>
+         */
+        this.productos.add(p);
         return true;
     }
 
+    /**Elimina un producto del ArrayList.
+     *
+     * @return true si se elimina correctamente; false en caso contrario
+     */
+
+    /*
+    * Punto 1. Incorporar eliminarProducto() en Ticket
+    */
+    public boolean eliminarProducto (Producto p){
+
+        if (p == null || !productos.contains(p)) {
+            System.out.println("El producto indicado no existe");
+        } else {
+            System.out.println("Producto eliminado correctamente");
+        }
+
+        return this.productos.remove(p);
+    }
     /**
      * Recorre el array con un bucle y suma los precios de los productos
      * realmente añadidos al ticket.
      */
     public double calcularTotal() {
+
         double total = 0;
 
-        for (int i = 0; i < contadorProductos; i++) {
-            total += productos[i].getPrecio();
+        /*
+        * Punto 1. Adaptación por sustitución de Array por ArrayList<Producto>
+        */
+        for(Producto p : productos){
+            total += p.getPrecio();
         }
 
         return total;
@@ -131,13 +147,16 @@ public class Ticket {
 
         texto.append("Productos:\n");
 
-        if (contadorProductos == 0) {
+        /*
+        * Punto 1. Adaptación por sustitución de Array por ArrayList<Producto>
+        */
+        if (productos.size() == 0) {
             texto.append("No hay productos en el ticket.\n");
         } else {
-            for (int i = 0; i < contadorProductos; i++) {
+            for (int i = 0; i < productos.size(); i++) {
                 texto.append(i + 1)
                         .append(". ")
-                        .append(productos[i].mostrarInformacion())
+                        .append(productos.get(i).getNombre())
                         .append("\n");
             }
         }

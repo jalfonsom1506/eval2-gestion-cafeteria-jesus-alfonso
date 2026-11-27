@@ -45,8 +45,13 @@ public class Producto implements Descontable {
      * No se permiten precios negativos.
      */
     public void setPrecio(double precio) {
+
+        /*
+        * Punto 4. Creación de productos con precio negativo
+        * throw aquí en el set. Try/catch gestionado en el main
+        */
         if (precio < 0) {
-            this.precio = 0;
+            throw new IllegalArgumentException("El precio no puede ser negativo");
         } else {
             this.precio = precio;
         }
